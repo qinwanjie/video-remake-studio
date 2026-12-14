@@ -1,0 +1,15 @@
+{
+  "name": "video-remake-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local video reference, keyframe review and performance comparison workbench for macOS",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node studio/server.mjs",
+    "pretest": "node -e \"require('fs').mkdirSync('.data/studio',{recursive:true})\"",
+    "test": "node studio/check-flow.mjs && node studio/check-artwork.mjs && node --experimental-test-module-mocks studio/check-handoff.mjs && node --experimental-test-module-mocks studio/check-feedback.mjs",
+    "test:local": "node studio/check-local.mjs",
+    "test:picker": "node studio/check-picker.mjs"
+  }
+}

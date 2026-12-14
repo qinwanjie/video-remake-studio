@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>视频复刻 · Video Remake Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container line">
+        <span class="logo"
+          ><svg
+            viewBox="0 0 28 28"
+            width="25"
+            fill="none"
+            stroke="white"
+            stroke-width="2"
+          >
+            <rect x="3" y="5" width="22" height="18" rx="5" />
+            <path
+              d="M12 10l6 4-6 4z"
+              fill="white"
+              stroke-linejoin="round"
+            /></svg></span
+        ><b>Studio</b><span class="slash">/</span>视频复刻<span
+          class="fill"
+        ></span
+        ><button id="newJob">＋ 新建复刻</button
+        ><button id="history">项目记录 ⌄</button
+        ><span class="status" id="health">● 本地运行</span>
+      </div>
+    </header>
+    <main class="container">
+      <form hidden class="entry" id="create">
+        <div class="line">
+          <div class="field">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M9 15l6-6M7 10l-3 3a5 5 0 007 7l3-3m3-3 3-3a5 5 0 00-7-7l-3 3"
+              /></svg
+            ><input
+              id="url"
+              autocomplete="off"
+              placeholder="粘贴抖音、B 站、YouTube 等公开视频链接"
+              aria-label="视频链接"
+            />
+          </div>
+          <button type="button" id="import">导入视频</button
+          ><button type="submit" class="primary" id="start">开始拆解</button>
+        </div>
+        <div class="line options">
+          <input
+            id="idea"
+            placeholder="＋ 补充想法（可选），例如只换主角，保留背景与动作"
+            aria-label="改编想法"
+          /><label
+            ><input type="checkbox" id="full" checked /> 高精度 ·
+            自适应抽帧</label
+          ><label
+            ><input type="checkbox" id="ai" /> Codex
+            编导（发送抽帧与文本）</label
+          ><button id="help" type="button" aria-label="使用说明">?</button>
+        </div>
+      </form>
+      <div id="work"><section>正在载入项目…</section></div>
+    </main>
+    <dialog id="dialog">
+      <div class="line">
+        <h2 id="dt"></h2>
+        <span class="fill"></span><button id="close">关闭</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <input hidden type="file" accept="video/*" id="local" /><input
+      hidden
+      type="file"
+      accept="video/*"
+      id="output"
+    />
+    <div role="status" id="toast" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
